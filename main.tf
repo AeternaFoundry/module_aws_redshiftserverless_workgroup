@@ -30,5 +30,14 @@ resource "aws_redshiftserverless_workgroup" "redshiftserverless_workgroups" {
       level   = price_performance_target.value.level
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
