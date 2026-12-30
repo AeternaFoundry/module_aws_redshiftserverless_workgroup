@@ -59,14 +59,6 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.redshiftserverless_workgroups : (
-        v.config_parameter == null || alltrue([for item in v.config_parameter : (contains(["auto_mv", "datestyle", "enable_case_sensitive_identifier", "enable_user_activity_logging", "query_group", "search_path", "max_query_cpu_time", "max_query_blocks_read", "max_scan_row_count", "max_query_execution_time", "max_query_queue_time", "max_query_cpu_usage_percent", "max_query_temp_blocks_to_disk", "max_join_row_count", "max_nested_loop_join_row_count", "require_ssl", "use_fips_ssl"], item.parameter_key))])
-      )
-    ])
-    error_message = "must be one of: \"auto_mv\", \"datestyle\", \"enable_case_sensitive_identifier\", \"enable_user_activity_logging\", \"query_group\", \"search_path\", \"max_query_cpu_time\", \"max_query_blocks_read\", \"max_scan_row_count\", \"max_query_execution_time\", \"max_query_queue_time\", \"max_query_cpu_usage_percent\", \"max_query_temp_blocks_to_disk\", \"max_join_row_count\", \"max_nested_loop_join_row_count\", \"require_ssl\", \"use_fips_ssl\""
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.redshiftserverless_workgroups : (
         v.price_performance_target == null || (v.price_performance_target.level == null || (contains([1, 25, 50, 75, 100], v.price_performance_target.level)))
       )
     ])
